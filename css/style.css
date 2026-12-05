@@ -1,0 +1,216 @@
+/* ==========================================================
+   Fintech | Painel financeiro
+   Arquivo de estilos extras (o layout principal usa Tailwind)
+   ========================================================== */
+
+/* ---------- 1. Fonte (Google Fonts) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ---------- 2. Variáveis de cores ---------- */
+:root {
+  --cor-fundo: #f5f5f5;          /* fundo da página */
+  --cor-menu: #0d0f0c;           /* menu lateral escuro */
+  --cor-cartao: #ffffff;         /* fundo dos cartões */
+  --cor-texto: #141414;          /* texto principal */
+  --cor-texto-suave: #6b6b6b;    /* texto secundário (cinza) */
+
+  --cor-limao: #ccff00;          /* verde-limão principal */
+  --cor-limao-claro: #d8f66d;    /* fundo dos círculos de ícone */
+  --cor-limao-medio: #9db82e;    /* círculo do ícone de dívidas */
+  --cor-verde: #8aa800;          /* texto de valores positivos */
+  --cor-vermelho: #f07a7a;       /* texto de valores negativos */
+
+  /* Cores do gráfico de gastos */
+  --cor-aluguel: #c9e27b;
+  --cor-alimentacao: #ccff00;
+  --cor-transporte: #8c9f2a;
+  --cor-lazer: #eeffa6;
+}
+
+/* ---------- 3. Estilos gerais ---------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--cor-texto);
+}
+
+.fundo-pagina {
+  background-color: var(--cor-fundo);
+}
+
+/* Estilo padrão de todos os ícones SVG (só contorno) */
+.icone {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Cores de texto reutilizáveis */
+.texto-cinza {
+  color: var(--cor-texto-suave);
+}
+
+.texto-verde {
+  color: var(--cor-verde);
+}
+
+.texto-vermelho {
+  color: var(--cor-vermelho);
+}
+
+/* ---------- 4. Menu lateral ---------- */
+.menu-lateral {
+  background-color: var(--cor-menu);
+  color: #ffffff;
+}
+
+.menu-lateral a {
+  color: #ffffff;
+  display: block;
+  transition: color 0.2s;
+}
+
+/* Hover: o ícone fica verde-limão */
+.menu-lateral a:hover {
+  color: var(--cor-limao);
+}
+
+/* Logo (folhas) preenchida com verde-limão */
+.logo-folhas {
+  fill: var(--cor-limao);
+}
+
+/* ---------- 5. Cabeçalho ---------- */
+.botao-sino {
+  background-color: #ffffff;
+  transition: background-color 0.2s;
+}
+
+.botao-sino:hover {
+  background-color: var(--cor-limao-claro);
+}
+
+.ponto-notificacao {
+  background-color: var(--cor-limao);
+  border: 2px solid var(--cor-menu);
+}
+
+.avatar {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border: 3px solid #b8d800;
+}
+
+/* ---------- 6. Cartões ---------- */
+.cartao {
+  background-color: var(--cor-cartao);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Círculos que ficam atrás dos ícones */
+.icone-claro {
+  background-color: var(--cor-limao-claro);
+}
+
+.icone-medio {
+  background-color: var(--cor-limao-medio);
+  color: #ffffff;
+}
+
+.icone-vivo {
+  background-color: var(--cor-limao);
+}
+
+/* ---------- 7. Botão "Ver extrato" ---------- */
+.botao-extrato {
+  background: linear-gradient(90deg, #d6ff3a, #a8cc00);
+  border: 1.5px solid var(--cor-verde);
+  color: var(--cor-texto);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.botao-extrato:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(138, 168, 0, 0.35);
+}
+
+/* ---------- 8. Gráfico de gastos (rosca) ---------- */
+/* conic-gradient divide o círculo em fatias: 10% + 22% + 18% + 50% = 100% */
+.grafico-rosca {
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--cor-lazer) 0% 10%,
+    var(--cor-alimentacao) 10% 32%,
+    var(--cor-transporte) 32% 50%,
+    var(--cor-aluguel) 50% 100%
+  );
+}
+
+/* Círculo branco no meio, que "abre o buraco" da rosca */
+.grafico-centro {
+  width: 70%;
+  height: 70%;
+  background-color: var(--cor-cartao);
+  border-radius: 50%;
+}
+
+/* Botões de período (Esse mês / Últimos 3 meses) */
+.botao-filtro {
+  background-color: #ffffff;
+  border: 1.5px solid var(--cor-limao-medio);
+  color: var(--cor-texto);
+  transition: background-color 0.2s;
+}
+
+.botao-filtro:hover {
+  background-color: var(--cor-lazer);
+}
+
+/* Botão selecionado */
+.botao-filtro-ativo {
+  background-color: var(--cor-limao-claro);
+}
+
+/* Bolinhas coloridas da legenda */
+.cor-aluguel {
+  background-color: var(--cor-aluguel);
+}
+
+.cor-alimentacao {
+  background-color: var(--cor-alimentacao);
+}
+
+.cor-transporte {
+  background-color: var(--cor-transporte);
+}
+
+.cor-lazer {
+  background-color: var(--cor-lazer);
+}
+
+/* Linha cinza embaixo de cada item de lista */
+.linha-divisoria {
+  border-bottom: 1px solid #d9d9d9;
+}
+
+/* ---------- 9. Metas: barra de progresso ---------- */
+.barra-fundo {
+  background-color: #2b2b2b;
+  overflow: hidden;
+}
+
+.barra-preenchida {
+  background-color: var(--cor-limao);
+}
+
+/* ---------- 10. Transações recentes ---------- */
+/* Hover simples: o ícone muda de cor ao passar o mouse na linha */
+.item-transacao:hover .icone-circulo {
+  background-color: var(--cor-limao);
+}
+
+.icone-circulo {
+  transition: background-color 0.2s;
+}
